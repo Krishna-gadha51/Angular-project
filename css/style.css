@@ -1,0 +1,12 @@
+.green{
+    color:green;
+    font-weight:bold;
+}
+.blue{
+    color:rgb(11, 0, 128);
+    font-weight:bold;
+}
+.red{
+    color:rgb(128, 0, 0);
+    font-weight:bold;
+}
