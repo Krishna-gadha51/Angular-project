@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html ng-app="campus360">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,9 +10,9 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body ng-controller ="dashboardcontroller">
-<input type="text" ng-model="collegename"><br><br>
- 
+<body ng-controller="dashboardcontroller">
+    <input type="text" ng-model="collegename"><br><br>
+
     <h1>{{collegename}}</h1>
     <input type="text" ng-model="totalStudents"><br><br>
     <button ng-click="totalStudents= totalStudents+1">Add Student</button>
@@ -21,21 +22,82 @@
 
     <input type="text" ng-model="totalFaculty"><br><br>
     <button ng-click="totalFaculty= totalFaculty+1">Add Faculty</button>
-    <p
-    ng-class="
-    {'green': totalFaculty >= 1000,  'red': totalFaculty < 1000}">Total Faculty : {{totalFaculty}}</p>
-         
+
+    <p ng-style="{
+    
+        'color': totalFaculty >= 100 ? 'green' : 'red',
+        'font-size':'25px',
+        'font-weight':'bold'}">Total Faculty : {{totalFaculty}}</p>
+
     <h2>student list</h2>
     <div ng-if=" !showDashboard"></div>
     <ul ng-hide="showStudents">
 
-    <li ng-repeat="student in students">
+        <li ng-repeat="student in students">
 
-        {{student}}
+            {{student}}
 
-    </li>
+        </li>
     </ul>
-    
 
+    <hr>
+
+    <h2>filter demo</h2>
+
+    <p>uppercase : {{collegename | uppercase}}</p>
+    <p>lowercase : {{collegename | lowercase}}</p>
+    <p>currency : {{fees}}</p>
+    <p>date : {{today | date:'dd/MM/yyyy'}}</p>
+    <p>number : {{fees | number:2}}</p>
+
+    <hr>
+    <h2> selected departments</h2>
+    <label>Select Department</label>
+
+    <br><br>
+
+    <select ng-model="selectedDepartment" ng-options="department for department in departments "></select>
+
+
+    <p>Select Department:{{selectedDepartment}}</p>
+
+    <hr>
+    <hr>
+<h2> department info</h2>
+<div ng-switch="selectedDepartment">
+<div ng-switch-when="CSE" >
+    <h3>Computer Science and Engineering</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+
+<div ng-switch-when="MCA" >
+    <h3>Computer Science and Engineering</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+
+<div ng-switch-when="MBA" >
+    <h3>Master of Bussiness administration</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+
+<div ng-switch-when="MCOM" >
+    <h3>Master of Commerce</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+
+<div ng-switch-when="EEE" >
+    <h3>Electrical and Electronic Engineering</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+<div ng-switch-when="BCA" >
+    <h3>Bachelor of computer application</h3>
+    <p>Department of computer science and engineering</p>
+</div>
+
+<div ng-switch-default>
+    <h3>please select a department</h3>
+</div>
+</div>
 </body>
+
 </html>
