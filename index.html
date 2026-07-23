@@ -1,186 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html ng-app="campus360">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="node_modules/angular/angular.min.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="node_modules/angular/angular.js"></script>
     <script src="js/app.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+
     <title>College Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+  </head>
 
-<body ng-controller="dashboardcontroller">
-    <input type="text" ng-model="collegename"><br><br>
-
+  <body ng-controller="dashboardcontroller">
+    <input type="text" ng-model="collegename" />
     <h1>{{collegename}}</h1>
 
-    <input type="text" ng-model="totalStudents"><br><br>
-    <button ng-click="totalStudents = totalStudents + 1">Add Student</button>
+    <input type="number" ng-model="totalstudents" />
+    <button ng-click="totalstudents = totalstudents + 1">Add Student</button>
 
-    <p ng-class="{'green': totalStudents >= 1000, 'red': totalStudents < 1000}">
-        Total Students : {{totalStudents}}
+    <p
+      ng-class="{
+        'green': totalstudents >= 1000,
+        'red': totalstudents < 1000
+    }"
+    >
+      Total Students : {{totalstudents}}
     </p>
 
-    <input type="text" ng-model="totalFaculty"><br><br>
-    <button ng-click="totalFaculty = totalFaculty + 1">Add Faculty</button>
+    <input type="number" ng-model="totalfaculty" />
+    <button ng-click="totalfaculty = totalfaculty + 1">Add Faculty</button>
 
-    <p ng-style="{
-        'color': totalFaculty >= 100 ? 'green' : 'red',
-        'font-size':'25px',
-        'font-weight':'bold'
-    }">
-        Total Faculty : {{totalFaculty}}
+    <p
+      ng-style="{
+
+'color' : totalfaculty >= 100 ? 'green' : 'red',
+'font-size' : '25px',
+'font-weight' : 'bold'
+
+    }"
+    >
+      Total Faculty : {{totalfaculty}}
     </p>
 
-    <h2>student list</h2>
+    <h2>Student List</h2>
 
-    <div ng-if="!showDashboard"></div>
+    <button ng-click="showstudents = !showstudents">Show/Hide Students</button>
 
-    <ul ng-hide="showStudents">
-        <li ng-repeat="student in students">
-            {{student}}
-        </li>
-    </ul>
+    <div ng-if="showDashboard">
+      <ul ng-show="showstudents">
+        <li ng-repeat="student in students">{{student}}</li>
+      </ul>
+    </div>
 
-    <hr>
-
-    <h2>filter demo</h2>
-
+    <h2>Filter Demo</h2>
     <p>uppercase : {{collegename | uppercase}}</p>
     <p>lowercase : {{collegename | lowercase}}</p>
-    <p>currency : {{fees}}</p>
-    <p>date : {{today | date:'dd/MM/yyyy'}}</p>
+    <p>currency : {{fees | currency}}</p>
+    <p>date : {{today | date: 'dd/MM/yyyy'}}</p>
     <p>number : {{fees | number:2}}</p>
 
-    <hr>
+    <hr />
+    <h2>Selected Departments</h2>
 
-    <h2>selected departments</h2>
+    <label> Select Departments: </label>
 
-    <label>select departments</label>
+    <br /><br />
 
-    <br><br>
+    <select
+      ng-model="selectedDepartment"
+      ng-options="department for department in departments"
+    ></select>
 
-    <select ng-model="selectedDept"
-        ng-options="department for department in departments">
-    </select>
+    <p>Selected Departments:{{selectedDepartment}}</p>
 
-    <p>select department: {{selectedDept}}</p>
+    <hr />
 
-    <hr>
+    <h2>Department Info</h2>
 
-    <h2>department info</h2>
+    <div ng-switch="selectedDepartment">
+      <div ng-switch-when="CSE">
+        <h3>Computer Science and Engineering</h3>
+        <p>
+          Department of CSE focuses on software engineering, algorithms,
+          artificial intelligence, and computing systems.
+        </p>
+      </div>
 
-    <div ng-switch="selectedDept">
+      <div ng-switch-when="MCA">
+        <h3>Master of Computer Applications</h3>
+        <p>
+          Department of MCA provides advanced training in modern software
+          design, application development, and system administration.
+        </p>
+      </div>
 
-        <div ng-switch-when="cse">
-            <h3>computer science engineering</h3>
-            <p>CSE departments focus on education and research in computer science, data science, and engineering,
-                offering programs from undergraduate to PhD levels with cutting-edge research opportunities.</p>
-        </div>
+      <div ng-switch-when="MBA">
+        <h3>Master of Business Administration</h3>
+        <p>
+          Department of MBA focuses on leadership, strategic management,
+          corporate finance, and business analytics.
+        </p>
+      </div>
 
-        <div ng-switch-when="mca">
-            <h3>master of computer application</h3>
-            <p>The MCA (Master of Computer Applications) department typically focuses on providing advanced education
-                in computer applications and software development.</p>
-        </div>
+      <div ng-switch-when="BBA">
+        <h3>Bachelor of Business Administration</h3>
+        <p>
+          Department of BBA equips students with fundamental principles in
+          marketing, human resources, and business operations.
+        </p>
+      </div>
 
-        <div ng-switch-when="mba">
-            <h3>master of business administration</h3>
-            <p>An MBA department offers structured programs in business management, combining academic rigor,
-                practical exposure, and specialization opportunities to prepare students for leadership roles.</p>
-        </div>
+      <div ng-switch-when="EEE">
+        <h3>Electrical and Electronics Engineering</h3>
+        <p>
+          Department of EEE covers power electronics, circuit design, control
+          systems, and renewable energy technologies.
+        </p>
+      </div>
 
-        <div ng-switch-when="bca">
-            <h3>bachelor of computer application</h3>
-            <p>The programme emphasizes both theoretical and practical aspects, focusing on application development.</p>
-        </div>
-
-        <div ng-switch-default>
-            <h3>please select a dept</h3>
-        </div>
-
+      <div ng-switch-when="IMCA">
+        <h3>Integrated Master of Computer Applications</h3>
+        <p>
+          Department of IMCA offers a comprehensive five-year integrated program
+          combining foundational and advanced computing skills.
+        </p>
+      </div>
     </div>
 
-    <h2>ng-init-demo</h2>
+    <hr />
 
-    <div ng-init="collegecode='fisat123'; location='angamaly'">
-        <p>college code : {{collegecode}}</p>
-        <p>location : {{location}}</p>
+    <h2>ng-init demo</h2>
+
+    <div ng-init="collegecode = 'Fisat123'; location = 'Angamaly'">
+      <p>College Code : {{collegecode}}</p>
+      <p>Location : {{location}}</p>
     </div>
 
-    <hr>
+    <hr />
 
     <h2>ng-disabled demo</h2>
 
     <button ng-click="allowAdmission()">Enable Admission</button>
+    <br /><br />
 
-    <br><br>
+    <button ng-disabled="isDisabled">Take Admission</button>
+    <br /><br />
 
-    <button ng-disabled="isDisabled">TAKE ADMISSION!!!</button>
+    <h2>ng-readonly demo</h2>
+    <label>College ID</label>
 
-    <hr>
+    <br /><br />
 
-    <h2>ng-read-only demo</h2>
+    <input type="text" ng-model="" ng-readonly="isReadOnly" />
 
-    <label>college id</label>
+    <br /><br />
 
-    <br><br>
+    <button ng-click="isReadOnly =!isReadOnly">Toggle ReadOnly</button>
 
-    <input type="text" ng-model="" ng-readonly="isReadOnly">
+    <p>ReadOnly Status : {{isReadOnly}}</p>
 
-    <button ng-click="isReadOnly=!isReadOnly">{{isReadOnly}}</button>
+    <hr />
+    <br /><br />
 
-    <p>readonly status: {{isReadOnly}}</p>
-    <p>college code: {{collegecode}}</p>
-    <p>location: {{location}}</p>
+<h2>Student Registration</h2>
 
-    <hr>
+<form name="studentForm" novalidate ng-submit="registerStudent()">
 
-    <h2>student registration</h2>
+<label>Student Name:</label><br>
+<input type="text" name="studentName" ng-model="student.name" required ng-minlength="3" ng-maxlength="20">
+<p ng-show="studentForm.studentName.$touched && studentForm.studentName.$error.required" style="color:red;">Student Name is required</p>
+<p ng-show="studentForm.studentName.$touched && studentForm.studentName.$error.minlength" style="color:green;">Minimum 3 characters required</p>
+<p ng-show="studentForm.studentName.$touched && studentForm.studentName.$error.maxlength" style="color:orange;">Maximum 20 characters allowed</p>
 
-    <form name="studentForm">
+<br><br>
 
-        <label>Student Name</label><br>
-        <input type="text" ng-model="student.name" required>
+<label>Email:</label><br>
+<input type="email" name="studentEmail" ng-model="student.email" required>
+<p ng-show="studentForm.studentEmail.$touched && studentForm.studentEmail.$error.required" style="color:red;">Email is required</p>
+<p ng-show="studentForm.studentEmail.$touched && studentForm.studentEmail.$error.email" style="color:red;">Enter a valid email address</p>
 
-        <br>
+<br><br>
 
-        <label>Student email</label><br>
-        <input type="email" ng-model="student.email" required>
+<label>Phone:</label><br>
+<input type="tel" name="studentPhone" ng-model="student.phone" ng-pattern="/^[0-9]{10}$/" required>
+<p ng-show="studentForm.studentPhone.$touched && studentForm.studentPhone.$error.required" style="color:red;">Phone number is required</p>
+<p ng-show="studentForm.studentPhone.$touched && studentForm.studentPhone.$error.pattern" style="color:red;">Enter a valid 10-digit phone number</p>
 
-        <br>
+<br><br>
 
-        <label>Student age</label><br>
-        <input type="number" ng-model="student.age" required>
+<label>Age:</label><br>
+<input type="number" name="studentAge" ng-model="student.age" min="17" max="60" required>
+<p ng-show="studentForm.studentAge.$touched && studentForm.studentAge.$error.required" style="color:red;">Age is required</p>
+<p ng-show="studentForm.studentAge.$touched && studentForm.studentAge.$error.min" style="color:red;">Age must be at least 17 years.</p>
+<p ng-show="studentForm.studentAge.$touched && studentForm.studentAge.$error.max" style="color:red;">Age cannot exceed 60 years.</p>
 
-        <br>
+<br><br>
 
-        <label>Department</label><br>
-        <input type="text" ng-model="student.department" required>
+<label>Department:</label><br>
+<select name="studentDepartment" ng-model="student.department" required>
+<option value="">Select Department</option>
+<option>CSE</option><option>MCA</option><option>MBA</option>
+<option>BBA</option><option>EEE</option><option>IMCA</option>
+</select>
 
-        <br>
-        <label>gender</label><br>
-        <input type="number" ng-model="student.gender" required>
+<br><br>
 
-        <br>
-        <label>address</label><br>
-        <input type="number" ng-model="student.address" required>
+<label>Gender:</label><br>
+<input type="radio" name="studentGender" ng-model="student.gender" value="Male" required> Male
+<input type="radio" name="studentGender" ng-model="student.gender" value="Female"> Female
+<input type="radio" name="studentGender" ng-model="student.gender" value="Other"> Other
 
-        <br>
-         <button>register</button>
+<br><br>
 
-    </form>
+<label>Address:</label><br>
+<textarea name="studentAddress" ng-model="student.address" required></textarea>
 
-    <hr>
+<br><br>
 
-    <h2>form status</h2>
+<button type="submit" ng-disabled="studentForm.$invalid">Register Student</button>
+
+</form>
+
+<hr>
+
+    <h2>Form Status</h2>
 
     <p>valid: {{studentForm.$valid}}</p>
+
     <p>invalid: {{studentForm.$invalid}}</p>
+
     <p>pristine: {{studentForm.$pristine}}</p>
+
     <p>dirty: {{studentForm.$dirty}}</p>
 
-</body>
+    <p>student name touched : {{studentForm.studentName.$touched}}</p>
 
+    <p>student name valid : {{studentForm.studentName.$valid}}</p>
+
+    <p>student name invalid : {{studentForm.studentName.$invalid}}</p>
+
+    <p>
+      student name error required: {{studentForm.studentName.$error.required}}
+    </p>
+  </body>
 </html>

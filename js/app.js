@@ -1,52 +1,55 @@
-var app = angular.module('campus360', []);
+var app =angular.module('campus360',[]);
 
-app.controller("dashboardcontroller", function ($scope) {
+app.controller("dashboardcontroller",function($scope){
 
-    $scope.collegename = "FiSaT";
-    $scope.totalStudents = 1200;
-    $scope.totalFaculty = 120;
 
-    console.log("dashboard controller is loaded");
+  $scope.collegename="FiSaT";
+  $scope.totalStudents = 1200;
+  $scope.totalFaculty = 120;
+  console.log("dashboard controller is loaded");
 
-    $scope.students = [
-        "gadha",
-        "Rahul",
-        "jo",
-        "abin"
-    ];
+  $scope.students=[
+
+    "Ann","Rahul","Jhon","Ferran"
+  ];
 
     $scope.fees = 25600;
 
     $scope.today = new Date();
 
-    $scope.departments = [
-        "cse",
-        "mca",
-        "mba",
-        "mcom",
-        "eee",
-        "bca"
+    $scope.departments=[
+      
+      "cse","mca","mba","bca"
+    
     ];
+    $scope.selectedDept="cse";
 
-    $scope.selectedDept = "mca";
+    $scope.isDisabled=true;
 
-    $scope.showDashboard = true;
-    $scope.showStudents = false;
-
-    $scope.isDisabled = true;
-
-    $scope.allowAdmission = function () {
-        $scope.isDisabled = false;
+    $scope.allowAdmission=function()
+    {
+      $scope.isDisabled=false;
     };
 
-    $scope.isReadOnly = true;
+      $scope.isReadOnly=true;
+      $scope.toggleReadOnly=function()
+      {
+      $scope.isReadOnly = !$scope.isReadOnly;
+      };
 
-    $scope.toggleReadOnly = function () {
-        $scope.isReadOnly = !$scope.isReadOnly;
-    };
+  $scope.student = {};
 
+$scope.registerStudent=function(){
+  alert("register succefull")
+}
     $scope.addstudent = function () {
-        $scope.totalStudents++;
+
+        $scope.totalstudents++;
     };
 
+    $scope.addfaculty = function () {
+        $scope.totalfaculty++;
+    };
+
+    console.log("Dashboard controller is loaded");
 });
