@@ -14,29 +14,32 @@
     <input type="text" ng-model="collegename"><br><br>
 
     <h1>{{collegename}}</h1>
-    <input type="text" ng-model="totalStudents"><br><br>
-    <button ng-click="totalStudents= totalStudents+1">Add Student</button>
 
-    <p ng-class="
-    {'green': totalStudents >= 1000,  'red': totalStudents < 1000}">Total Students : {{totalStudents}}</p>
+    <input type="text" ng-model="totalStudents"><br><br>
+    <button ng-click="totalStudents = totalStudents + 1">Add Student</button>
+
+    <p ng-class="{'green': totalStudents >= 1000, 'red': totalStudents < 1000}">
+        Total Students : {{totalStudents}}
+    </p>
 
     <input type="text" ng-model="totalFaculty"><br><br>
-    <button ng-click="totalFaculty= totalFaculty+1">Add Faculty</button>
+    <button ng-click="totalFaculty = totalFaculty + 1">Add Faculty</button>
 
     <p ng-style="{
-    
         'color': totalFaculty >= 100 ? 'green' : 'red',
         'font-size':'25px',
-        'font-weight':'bold'}">Total Faculty : {{totalFaculty}}</p>
+        'font-weight':'bold'
+    }">
+        Total Faculty : {{totalFaculty}}
+    </p>
 
     <h2>student list</h2>
-    <div ng-if=" !showDashboard"></div>
+
+    <div ng-if="!showDashboard"></div>
+
     <ul ng-hide="showStudents">
-
         <li ng-repeat="student in students">
-
             {{student}}
-
         </li>
     </ul>
 
@@ -51,53 +54,133 @@
     <p>number : {{fees | number:2}}</p>
 
     <hr>
-    <h2> selected departments</h2>
-    <label>Select Department</label>
+
+    <h2>selected departments</h2>
+
+    <label>select departments</label>
 
     <br><br>
 
-    <select ng-model="selectedDepartment" ng-options="department for department in departments "></select>
+    <select ng-model="selectedDept"
+        ng-options="department for department in departments">
+    </select>
 
-
-    <p>Select Department:{{selectedDepartment}}</p>
+    <p>select department: {{selectedDept}}</p>
 
     <hr>
+
+    <h2>department info</h2>
+
+    <div ng-switch="selectedDept">
+
+        <div ng-switch-when="cse">
+            <h3>computer science engineering</h3>
+            <p>CSE departments focus on education and research in computer science, data science, and engineering,
+                offering programs from undergraduate to PhD levels with cutting-edge research opportunities.</p>
+        </div>
+
+        <div ng-switch-when="mca">
+            <h3>master of computer application</h3>
+            <p>The MCA (Master of Computer Applications) department typically focuses on providing advanced education
+                in computer applications and software development.</p>
+        </div>
+
+        <div ng-switch-when="mba">
+            <h3>master of business administration</h3>
+            <p>An MBA department offers structured programs in business management, combining academic rigor,
+                practical exposure, and specialization opportunities to prepare students for leadership roles.</p>
+        </div>
+
+        <div ng-switch-when="bca">
+            <h3>bachelor of computer application</h3>
+            <p>The programme emphasizes both theoretical and practical aspects, focusing on application development.</p>
+        </div>
+
+        <div ng-switch-default>
+            <h3>please select a dept</h3>
+        </div>
+
+    </div>
+
+    <h2>ng-init-demo</h2>
+
+    <div ng-init="collegecode='fisat123'; location='angamaly'">
+        <p>college code : {{collegecode}}</p>
+        <p>location : {{location}}</p>
+    </div>
+
     <hr>
-<h2> department info</h2>
-<div ng-switch="selectedDepartment">
-<div ng-switch-when="CSE" >
-    <h3>Computer Science and Engineering</h3>
-    <p>Department of computer science and engineering</p>
-</div>
 
-<div ng-switch-when="MCA" >
-    <h3>Computer Science and Engineering</h3>
-    <p>Department of computer science and engineering</p>
-</div>
+    <h2>ng-disabled demo</h2>
 
-<div ng-switch-when="MBA" >
-    <h3>Master of Bussiness administration</h3>
-    <p>Department of computer science and engineering</p>
-</div>
+    <button ng-click="allowAdmission()">Enable Admission</button>
 
-<div ng-switch-when="MCOM" >
-    <h3>Master of Commerce</h3>
-    <p>Department of computer science and engineering</p>
-</div>
+    <br><br>
 
-<div ng-switch-when="EEE" >
-    <h3>Electrical and Electronic Engineering</h3>
-    <p>Department of computer science and engineering</p>
-</div>
-<div ng-switch-when="BCA" >
-    <h3>Bachelor of computer application</h3>
-    <p>Department of computer science and engineering</p>
-</div>
+    <button ng-disabled="isDisabled">TAKE ADMISSION!!!</button>
 
-<div ng-switch-default>
-    <h3>please select a department</h3>
-</div>
-</div>
+    <hr>
+
+    <h2>ng-read-only demo</h2>
+
+    <label>college id</label>
+
+    <br><br>
+
+    <input type="text" ng-model="" ng-readonly="isReadOnly">
+
+    <button ng-click="isReadOnly=!isReadOnly">{{isReadOnly}}</button>
+
+    <p>readonly status: {{isReadOnly}}</p>
+    <p>college code: {{collegecode}}</p>
+    <p>location: {{location}}</p>
+
+    <hr>
+
+    <h2>student registration</h2>
+
+    <form name="studentForm">
+
+        <label>Student Name</label><br>
+        <input type="text" ng-model="student.name" required>
+
+        <br>
+
+        <label>Student email</label><br>
+        <input type="email" ng-model="student.email" required>
+
+        <br>
+
+        <label>Student age</label><br>
+        <input type="number" ng-model="student.age" required>
+
+        <br>
+
+        <label>Department</label><br>
+        <input type="text" ng-model="student.department" required>
+
+        <br>
+        <label>gender</label><br>
+        <input type="number" ng-model="student.gender" required>
+
+        <br>
+        <label>address</label><br>
+        <input type="number" ng-model="student.address" required>
+
+        <br>
+         <button>register</button>
+
+    </form>
+
+    <hr>
+
+    <h2>form status</h2>
+
+    <p>valid: {{studentForm.$valid}}</p>
+    <p>invalid: {{studentForm.$invalid}}</p>
+    <p>pristine: {{studentForm.$pristine}}</p>
+    <p>dirty: {{studentForm.$dirty}}</p>
+
 </body>
 
 </html>

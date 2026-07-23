@@ -1,34 +1,52 @@
-var app =angular.module('campus360',[]);
+var app = angular.module('campus360', []);
 
-app.controller("dashboardcontroller",function($scope){
+app.controller("dashboardcontroller", function ($scope) {
 
+    $scope.collegename = "FiSaT";
+    $scope.totalStudents = 1200;
+    $scope.totalFaculty = 120;
 
-  $scope.collegename="FiSaT";
-  $scope.totalStudents = 1200;
-  $scope.totalFaculty = 120;
-  console.log("dashboard controller is loaded");
+    console.log("dashboard controller is loaded");
 
-  $scope.students=[
-
-    "gadha","Rahul","jo","abin"
-  ];
+    $scope.students = [
+        "gadha",
+        "Rahul",
+        "jo",
+        "abin"
+    ];
 
     $scope.fees = 25600;
 
     $scope.today = new Date();
 
-    $scope.departments=[
-
-        "cse","MCA","MBA","MCOM","EEE","BCA"
-
-
+    $scope.departments = [
+        "cse",
+        "mca",
+        "mba",
+        "mcom",
+        "eee",
+        "bca"
     ];
 
+    $scope.selectedDept = "mca";
 
-    $scope.selectedDepartment="MCA";
+    $scope.showDashboard = true;
+    $scope.showStudents = false;
 
-    $scope.addstudent=function(){
+    $scope.isDisabled = true;
 
-    $scope.totalStudents++;
-  };
+    $scope.allowAdmission = function () {
+        $scope.isDisabled = false;
+    };
+
+    $scope.isReadOnly = true;
+
+    $scope.toggleReadOnly = function () {
+        $scope.isReadOnly = !$scope.isReadOnly;
+    };
+
+    $scope.addstudent = function () {
+        $scope.totalStudents++;
+    };
+
 });
